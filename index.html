@@ -6,7 +6,7 @@
 <title>Орбита — полёт по Солнечной системе</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE  тихий, почти документальный полёт; много чёрного неба и воздуха
    IDEA   экскурсия на космическом корабле: прокрутка = двигатель, у каждой планеты можно выйти и осмотреться
@@ -62,6 +62,14 @@ main,.finale,footer{transition:opacity .5s}
 </style>
 <canvas id="scene" aria-label="3D-сцена Солнечной системы"></canvas>
 <div class="bar" id="bar"></div>
+<style>
+.texchip{position:fixed;left:max(4vw,16px);bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:30px;background:rgba(8,11,22,.88);border:1px solid var(--line);font-size:13px;color:var(--soft);transition:opacity .5s;pointer-events:none}
+.texchip i{width:60px;height:3px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.texchip i b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .3s}
+.texchip.hide{opacity:0}
+.exploring .texchip,.mapping .texchip{bottom:auto;top:70px}
+</style>
+<div class="texchip hide" id="texchip" role="status"><span id="texchipT"></span><i><b></b></i></div>
 <header class="top">
   <a class="brand" href="#sun"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor"><circle cx="15" cy="15" r="4" fill="#ffc861" stroke="none"/><ellipse cx="15" cy="15" rx="13" ry="6" transform="rotate(-20 15 15)" opacity=".6"/><circle cx="26.5" cy="10.5" r="1.8" fill="#8fd3dc" stroke="none"/></svg><span data-t="brand">Орбита</span></a>
   <div class="ctl"><div class="lang vw" role="group" id="vwSeg"><button type="button" data-view="flight" aria-pressed="true" data-t="vFlight">Полёт</button><button type="button" data-view="map" aria-pressed="false" data-t="vMap">Схема 2D</button></div>
@@ -279,7 +287,7 @@ footer{border-top:1px solid var(--line);padding:28px max(6vw,16px) 40px;display:
   <div class="cap"><p><span id="lbTitle"></span><small id="lbCred"></small></p><a id="lbLink" target="_blank" rel="noopener"></a></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
 {
 const T={
@@ -294,7 +302,7 @@ const T={
     galFoot:'Снимки из NASA Image and Video Library, обычно общественное достояние. Подписи — краткий пересказ описаний NASA.',open:'Открыть источник ↗',wikiLead:'Главное фото статьи Википедии',
     finTitle:'Вы на краю планетной системы',finLede:'Отсюда Солнце выглядит просто самой яркой звездой на небе. В сцене размеры и расстояния сжаты, чтобы всё поместилось на экране. Ниже — настоящие пропорции планет.',sizesTitle:'Диаметры планет в одном масштабе',
     note1:'Цифры взяты из статей Википедии. Число спутников у планет-гигантов постоянно растёт: астрономы продолжают находить новые мелкие луны.',note2:'Если открыть страницу из файла или со своего сайта, карточки загрузят актуальные вступления статей Википедии, а галереи — снимки NASA. В окне просмотра Claude внешние запросы закрыты, поэтому здесь показаны встроенные описания.',
-    foot:'Тексты Википедии — CC BY-SA 4.0. Снимки — NASA. Сцена нарисована процедурно.',foot2:'3D: Three.js · прокрутка: Lenis',end:'Финиш',backShort:'Назад',dossier:'Досье',imgMiss:'Снимок не загрузился',moreNasa:'Ещё снимки в архиве NASA ↗',more:'Подробнее',less:'Свернуть',
+    foot:'Тексты Википедии — CC BY-SA 4.0. Снимки — NASA. Сцена нарисована процедурно.',foot2:'3D: Three.js · прокрутка: Lenis',end:'Финиш',texLoad:'Загружаем карты планет',texOf:'из',texFail:'Часть карт планет не загрузилась',texHd:'Подгружаем чёткие карты',backShort:'Назад',dossier:'Досье',imgMiss:'Снимок не загрузился',moreNasa:'Ещё снимки в архиве NASA ↗',more:'Подробнее',less:'Свернуть',
     vFlight:'Полёт',vMap:'Схема 2D',dragHint:'Планету можно крутить мышью или пальцем. Клик по ней — подлететь ближе.',mapTitle:'Схема Солнечной системы',mapHint:'Тяните, чтобы двигать схему. Колесо или щипок — масштаб. Нажмите на планету, чтобы узнать о ней.',mapNote:'Размеры планет и орбит не в масштабе.',layOrbits:'Орбиты',layRing:'По кругу',play:'▶ Движение',pause:'⏸ Пауза',fit:'Показать всё',fly:'Лететь к ней',texCredit:'Текстуры планет: Solar System Scope, CC BY 4.0.'},
   en:{brand:'Orbita',title:'A flight through the Solar System',lede:'Keep scrolling and the camera drifts from the Sun out to Neptune. Stop at any planet to spin it and dive right down to the surface.',hint:'Scroll to fly to Mercury',
     diam:'Diameter',mass:'Mass',dist:'From the Sun',year:'Year',day:'Day',moons:'Moons',temp:'Temperature',light:'Sunlight takes',surf:'Surface',
@@ -307,7 +315,7 @@ const T={
     galFoot:'Images from the NASA Image and Video Library, usually public domain. Captions summarise NASA’s descriptions.',open:'Open source ↗',wikiLead:'Lead image of the Wikipedia article',
     finTitle:'You have reached the edge of the planets',finLede:'From out here the Sun is just the brightest star in the sky. The scene squeezes sizes and distances to fit the screen; below are the planets at their true relative sizes.',sizesTitle:'Planet diameters to one scale',
     note1:'Figures come from Wikipedia articles. Moon counts for the giant planets keep growing as astronomers find more small moons.',note2:'Open the page from a file or your own site and the cards fetch current Wikipedia leads while the galleries load NASA images. External requests are blocked in the Claude viewer, so built-in descriptions are shown here.',
-    foot:'Wikipedia texts: CC BY-SA 4.0. Images: NASA. The scene is drawn procedurally.',foot2:'3D: Three.js · scrolling: Lenis',end:'Finish',backShort:'Back',dossier:'Dossier',imgMiss:'The image did not load',moreNasa:'More images in the NASA library ↗',more:'More',less:'Less',
+    foot:'Wikipedia texts: CC BY-SA 4.0. Images: NASA. The scene is drawn procedurally.',foot2:'3D: Three.js · scrolling: Lenis',end:'Finish',texLoad:'Loading planet maps',texOf:'of',texFail:'Some planet maps failed to load',texHd:'Loading sharper maps',backShort:'Back',dossier:'Dossier',imgMiss:'The image did not load',moreNasa:'More images in the NASA library ↗',more:'More',less:'Less',
     vFlight:'Flight',vMap:'2D map',dragHint:'Drag the planet with your mouse or finger to spin it. Click it to fly in closer.',mapTitle:'Map of the Solar System',mapHint:'Drag to move the map. Scroll or pinch to zoom. Tap a planet to learn about it.',mapNote:'Planet sizes and orbits are not to scale.',layOrbits:'Orbits',layRing:'In a circle',play:'▶ Motion',pause:'⏸ Pause',fit:'Show all',fly:'Fly to it',texCredit:'Planet textures: Solar System Scope, CC BY 4.0.'}
 };
 const P=[
@@ -416,7 +424,8 @@ $$('.lang button[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.
 /* ---------- прокрутка и якоря ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis=null;
-if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.07});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const initLenis=()=>{if(lenis||reduce||!window.Lenis)return;lenis=new Lenis({lerp:.07});if(xpId||uiView==='map'||!$('#gal').hidden)lenis.stop();const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)};
+addEventListener('DOMContentLoaded',initLenis);addEventListener('load',initLenis);
 const anchorOf=el=>{const r=el.getBoundingClientRect(),top=r.top+scrollY;return el.id==='finale'?top:el.id==='sun'?0:Math.max(0,top+(r.height-innerHeight)/2)};
 function bindAnchors(){$$('a[href^="#"]').forEach(a=>{if(a.dataset.b)return;a.dataset.b=1;a.addEventListener('click',e=>{const el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();const y=anchorOf(el);try{if(location.protocol!=='about:')history.replaceState(null,'',a.getAttribute('href'))}catch(_){}if(lenis)lenis.scrollTo(y,{duration:2.2});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})})})}
 let anchors=[];
@@ -504,6 +513,11 @@ function showInfo(id){
 function hideInfo(){selId=null;$('#mapInfo').hidden=true;$$('#labels .lab').forEach(l=>l.classList.remove('sel'))}
 addEventListener('planet-click',e=>{const {id,from,wheel}=e.detail;if(from==='map'){showInfo(id);return}if(from==='flight'&&!xpId)openExplore(id,wheel)});
 addEventListener('xp-exit-request',()=>closeExplore());
+{let hideT=0;addEventListener('tex-progress',e=>{const {stage,done,fail,total}=e.detail,t=T[lang],c=$('#texchip');clearTimeout(hideT);
+  const fin=done+fail>=total;c.style.setProperty('--p',((done+fail)/Math.max(1,total)).toFixed(3));
+  $('#texchipT').textContent=fin&&fail?t.texFail:(stage===2?t.texHd:t.texLoad)+' · '+(done+fail)+' '+t.texOf+' '+total;
+  c.classList.toggle('hide',fin&&!fail);if(fin&&fail)hideT=setTimeout(()=>c.classList.add('hide'),5000);
+  if(done&&!texOK){texOK=true;const cr=$('[data-t="texCredit"]');if(cr)cr.hidden=false}})}
 addEventListener('tex-loaded',()=>{if(!texOK){texOK=true;const c=$('[data-t="texCredit"]');if(c)c.hidden=false}});
 document.addEventListener('click',e=>{
   const mb=e.target.closest('.more-btn');if(mb){const c=mb.closest('.card'),o=!c.classList.contains('open');c.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=(o?T[lang].less+' ▴':T[lang].more+' ▾');window.__layout();return}
@@ -849,13 +863,21 @@ const circle=(r,op)=>{const pts=[];for(let i=0;i<=256;i++){const a=i/256*Math.PI
 const orbitLines=ids.slice(1).map(id=>circle(DEF[id].mr));const ringLine=circle(RING_R);
 
 /* текстуры (Solar System Scope, CC BY 4.0) */
-const TEXSRC=window.__TEX||{};const TL=new THREE.TextureLoader();let texN=0;
-const texKey=f=>MOBILE&&f.endsWith('.jpg')?f.replace('2k_','1k_'):f;
-const loadTex=(file,fn)=>TL.load(TEXSRC[texKey(file)]||TEXSRC[file]||('tex/'+texKey(file)),t=>{t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());fn(t);texN++;dispatchEvent(new CustomEvent('tex-loaded',{detail:texN}))},undefined,()=>{});
+const TEXSRC=window.__TEX||{};const TL=new THREE.TextureLoader();
+/* текстуры грузятся в два этапа: сначала лёгкие 1K (быстро появляются), на компьютере затем подменяются на 2K */
 const MAPS={sun:['2k_sun.jpg'],mercury:['2k_mercury.jpg'],venus:['2k_venus_atmosphere.jpg','2k_venus_surface.jpg'],earth:['2k_earth_daymap.jpg','2k_earth_clouds.jpg','2k_earth_nightmap.jpg'],mars:['2k_mars.jpg'],jupiter:['2k_jupiter.jpg'],saturn:['2k_saturn.jpg'],uranus:['2k_uranus.jpg'],neptune:['2k_neptune.jpg']};
-for(const [id,files] of Object.entries(MAPS))files.forEach((f,k)=>loadTex(f,t=>{const u=planets[id].u;u[['uMap','uMap2','uMap3'][k]].value=t;u[['uHas','uHas2','uHas3'][k]].value=1}));
-loadTex('2k_saturn_ring_alpha.png',t=>{ringU.uMap.value=t;ringU.uHas.value=1});
-loadTex('2k_stars_milky_way.jpg',t=>{nebU.uMap.value=t;nebU.uHas.value=1;stars.material.opacity=.6});
+const JOBS=[];
+for(const [id,files] of Object.entries(MAPS))files.forEach((f,k)=>JOBS.push({f,set:t=>{const u=planets[id].u,key=['uMap','uMap2','uMap3'][k],old=u[key].value;u[key].value=t;u[['uHas','uHas2','uHas3'][k]].value=1;if(old&&old!==t)old.dispose()}}));
+JOBS.push({f:'2k_stars_milky_way.jpg',set:t=>{const o=nebU.uMap.value;nebU.uMap.value=t;nebU.uHas.value=1;stars.material.opacity=.6;if(o&&o!==t)o.dispose()}});
+JOBS.push({f:'2k_saturn_ring_alpha.png',set:t=>{ringU.uMap.value=t;ringU.uHas.value=1},once:true});
+const urlFor=(f,res)=>{const k=f.endsWith('.jpg')?f.replace('2k_',res+'_'):f;return TEXSRC[k]||TEXSRC[f]||('tex/'+k)};
+const say=(stage,done,fail,total)=>dispatchEvent(new CustomEvent('tex-progress',{detail:{stage,done,fail,total}}));
+function loadStage(res,stage,then){
+  const jobs=stage===2?JOBS.filter(j=>!j.once):JOBS;let done=0,fail=0;const total=jobs.length;say(stage,0,0,total);
+  const fin=()=>{say(stage,done,fail,total);if(done+fail===total&&then)then(fail)};
+  jobs.forEach(j=>TL.load(urlFor(j.f,res),t=>{t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());j.set(t);done++;fin()},undefined,()=>{fail++;fin()}));
+}
+loadStage('1k',1,fail=>{if(!MOBILE&&fail<JOBS.length)setTimeout(()=>loadStage('2k',2),600)});
 
 /* точки обзора полёта */
 const up=new THREE.Vector3(0,1,0);
