@@ -302,6 +302,7 @@ footer{border-top:1px solid var(--line);padding:28px max(6vw,16px) 40px;display:
 .spdrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--soft)}
 .lang.spd button{min-width:0;min-height:34px;padding:0 10px;font-size:13px}
 .spdrow>span{white-space:nowrap}
+.lang.evtabs{justify-self:start;margin-top:4px}.lang.evtabs button{min-width:0;padding:0 14px;font-size:13.5px;min-height:34px}
 @media (max-width:420px){.lang.spd button{padding:0 8px;font-size:12.5px}.map-bar{gap:6px;padding:6px}.map-bar .lang button{padding:0 8px;font-size:13px;min-width:0}.map-bar{max-width:calc(100% - 14px)}.map-bar .act{padding:0 12px}}
 .evs{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .evs button{width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:8px 10px;display:grid;gap:2px;font-size:14px;line-height:1.4;color:var(--ink)}
@@ -408,7 +409,7 @@ html.deeping{overflow:hidden}
     <p class="vis" id="visTxt"></p>
     <button class="act" id="nextParade" type="button"></button>
     <p class="ptxt" id="paradeTxt" role="status"></p>
-    <h3 data-t="evTitle"></h3>
+    <div class="lang evtabs" role="group" id="evTabs"><button type="button" data-tab="ev" aria-pressed="true" data-t="evTitle"></button><button type="button" data-tab="ecl" aria-pressed="false" data-t="eclTitle"></button></div>
     <ul class="evs" id="evs"></ul>
     <p class="note"><span data-t="mapHint"></span> <span data-t="skyNote"></span></p>
   </aside>
@@ -450,7 +451,7 @@ const T={
     galFoot:'Снимки из NASA Image and Video Library, обычно общественное достояние. Подписи — краткий пересказ описаний NASA.',open:'Открыть источник ↗',wikiLead:'Главное фото статьи Википедии',
     finTitle:'Вы на краю планетной системы',finLede:'Отсюда Солнце выглядит просто самой яркой звездой на небе. В сцене размеры и расстояния сжаты, чтобы всё поместилось на экране. Ниже — настоящие пропорции планет.',sizesTitle:'Диаметры планет в одном масштабе',
     note1:'Цифры взяты из статей Википедии. Число спутников у планет-гигантов постоянно растёт: астрономы продолжают находить новые мелкие луны.',
-    foot:'Тексты Википедии — CC BY-SA 4.0. Снимки — NASA. Сцена нарисована процедурно.',foot2:'3D: Three.js · прокрутка: Lenis',end:'Финиш',vDeep:'Эпохи',wKick:'Орбита · Солнечная система',wTitle:'С чего начнём?',wFlightT:'Полёт по планетам',wFlightD:'Листайте страницу и пролетайте от Солнца до Нептуна. Каждую планету можно покрутить, рядом факты из Википедии и досье со снимками NASA.',wMapT:'Схема на дату',wMapD:'Вся система сверху, планеты на настоящих местах в любой день с 1800 по 2050 год. Парады планет, сближения, противостояния.',wDeepT:'История системы',wDeepD:'15 млрд лет за минуту: планеты рождаются из пылевого диска, на Земле появляется жизнь, Солнце раздувается в красного гиганта и гаснет.',wGo:'Начать →',wNote:'Переключаться между режимами можно в любой момент — кнопками вверху.',speed:'Скорость за 1 с',sp1:'день',sp7:'неделя',sp30:'месяц',sp365:'год',nextEv:'⏭ Следующее событие',noNext:'После этой даты в подборке событий нет.',skyTitle:'Солнечная система на дату',today:'Сегодня',evTitle:'Интересные даты',nextParade:'✦ Ближайший парад планет',dateBtn:'Дата',skyNote:'Положения рассчитаны по элементам орбит NASA JPL, точность около суток.',secFmt:'Если смотреть от Солнца, все 8 планет умещаются в секторе <b>{w}°</b> — он подсвечен золотистым клином на схеме. Чем он уже, тем ближе планеты к «параду».',secWide:'Если смотреть от Солнца, планеты разбросаны по кругу: все 8 занимают <b>{w}°</b>. Когда они соберутся в секторе меньше 150°, на схеме появится золотистый клин.',evening:'Вечером',morning:'Утром',glare:'В лучах Солнца',teleNote:'Уран и Нептун видны только в телескоп.',none:'нет',paradeFmt:'<b>{date}</b>: {side} видны {list} — в пределах {w}°.',paradeNo:'До 2050 года подходящего парада не нашлось.',paradeLines:'На схеме голубым пунктиром показано, куда смотреть с Земли, жёлтым — направление на Солнце.',paradeRule:'Парад — когда хотя бы 4 яркие планеты по одну сторону от Солнца, вне его лучей.',sEve:'вечером',sMorn:'утром',sunW:'Солнце',eveL:'← вечернее небо',mornL:'утреннее небо →',texLoad:'Загружаем карты планет',texOf:'из',texFail:'Часть карт планет не загрузилась',texHd:'Подгружаем чёткие карты',backShort:'Назад',dossier:'Досье',imgMiss:'Снимок не загрузился',moreNasa:'Ещё снимки в архиве NASA ↗',more:'Подробнее',less:'Свернуть',
+    foot:'Тексты Википедии — CC BY-SA 4.0. Снимки — NASA. Сцена нарисована процедурно.',foot2:'3D: Three.js · прокрутка: Lenis',end:'Финиш',vDeep:'Эпохи',wKick:'Орбита · Солнечная система',wTitle:'С чего начнём?',wFlightT:'Полёт по планетам',wFlightD:'Листайте страницу и пролетайте от Солнца до Нептуна. Каждую планету можно покрутить, рядом факты из Википедии и досье со снимками NASA.',wMapT:'Схема на дату',wMapD:'Вся система сверху, планеты на настоящих местах в любой день с 1800 по 2050 год. Парады планет, сближения, противостояния.',wDeepT:'История системы',wDeepD:'15 млрд лет за минуту: планеты рождаются из пылевого диска, на Земле появляется жизнь, Солнце раздувается в красного гиганта и гаснет.',wGo:'Начать →',wNote:'Переключаться между режимами можно в любой момент — кнопками вверху.',speed:'Скорость за 1 с',sp1:'день',sp7:'неделя',sp30:'месяц',sp365:'год',nextEv:'⏭ Следующее событие',noNext:'После этой даты в подборке событий нет.',skyTitle:'Солнечная система на дату',today:'Сегодня',evTitle:'Интересные даты',eclTitle:'Затмения',eSolar:'Солнечное затмение',eLunar:'Лунное затмение',eFmt:'{t}, максимум в {h} UTC',nextParade:'✦ Ближайший парад планет',dateBtn:'Дата',skyNote:'Положения рассчитаны по элементам орбит NASA JPL, точность около суток.',secFmt:'Если смотреть от Солнца, все 8 планет умещаются в секторе <b>{w}°</b> — он подсвечен золотистым клином на схеме. Чем он уже, тем ближе планеты к «параду».',secWide:'Если смотреть от Солнца, планеты разбросаны по кругу: все 8 занимают <b>{w}°</b>. Когда они соберутся в секторе меньше 150°, на схеме появится золотистый клин.',evening:'Вечером',morning:'Утром',glare:'В лучах Солнца',teleNote:'Уран и Нептун видны только в телескоп.',none:'нет',paradeFmt:'<b>{date}</b>: {side} видны {list} — в пределах {w}°.',paradeNo:'До 2050 года подходящего парада не нашлось.',paradeLines:'На схеме голубым пунктиром показано, куда смотреть с Земли, жёлтым — направление на Солнце.',eclLines:'На схеме: Солнце, Земля и Луна выстроились в линию, тёмный конус — тень.',paradeRule:'Парад — когда хотя бы 4 яркие планеты по одну сторону от Солнца, вне его лучей.',sEve:'вечером',sMorn:'утром',sunW:'Солнце',eveL:'← вечернее небо',mornL:'утреннее небо →',texLoad:'Загружаем карты планет',texOf:'из',texFail:'Часть карт планет не загрузилась',texHd:'Подгружаем чёткие карты',backShort:'Назад',dossier:'Досье',imgMiss:'Снимок не загрузился',moreNasa:'Ещё снимки в архиве NASA ↗',more:'Подробнее',less:'Свернуть',
     vFlight:'Полёт',vMap:'Схема 2D',dragHint:'Планету можно крутить мышью или пальцем. Клик по ней — подлететь ближе.',mapTitle:'Схема Солнечной системы',mapHint:'Тяните, чтобы двигать схему. Колесо или щипок — масштаб. Нажмите на планету, чтобы узнать о ней.',mapNote:'Размеры планет и орбит не в масштабе.',layOrbits:'Орбиты',layRing:'По кругу',play:'▶ Время',pause:'⏸ Пауза',fit:'Показать всё',fly:'Лететь к ней',texCredit:'Текстуры планет: Solar System Scope, CC BY 4.0.'},
   en:{brand:'Orbita',title:'A flight through the Solar System',lede:'Keep scrolling and the camera drifts from the Sun out to Neptune. Stop at any planet to spin it and take a closer look.',hint:'Scroll to fly to Mercury',
     diam:'Diameter',mass:'Mass',dist:'From the Sun',year:'Year',day:'Day',moons:'Moons',temp:'Temperature',light:'Sunlight takes',surf:'Surface',
@@ -463,7 +464,7 @@ const T={
     galFoot:'Images from the NASA Image and Video Library, usually public domain. Captions summarise NASA’s descriptions.',open:'Open source ↗',wikiLead:'Lead image of the Wikipedia article',
     finTitle:'You have reached the edge of the planets',finLede:'From out here the Sun is just the brightest star in the sky. The scene squeezes sizes and distances to fit the screen; below are the planets at their true relative sizes.',sizesTitle:'Planet diameters to one scale',
     note1:'Figures come from Wikipedia articles. Moon counts for the giant planets keep growing as astronomers find more small moons.',
-    foot:'Wikipedia texts: CC BY-SA 4.0. Images: NASA. The scene is drawn procedurally.',foot2:'3D: Three.js · scrolling: Lenis',end:'Finish',vDeep:'Deep time',wKick:'Orbita · the Solar System',wTitle:'Where shall we start?',wFlightT:'Fly past the planets',wFlightD:'Scroll from the Sun to Neptune. Spin each planet and read Wikipedia facts and a dossier of NASA images.',wMapT:'The sky on a date',wMapD:'The whole system from above, with planets in their real places on any day from 1800 to 2050. Parades, conjunctions, oppositions.',wDeepT:'The story of the system',wDeepD:'15 billion years in a minute: planets grow from a dusty disk, life appears on Earth, the Sun swells into a red giant and fades.',wGo:'Start →',wNote:'You can switch modes at any time with the buttons at the top.',speed:'Speed per second',sp1:'day',sp7:'week',sp30:'month',sp365:'year',nextEv:'⏭ Next event',noNext:'No more events in the list after this date.',skyTitle:'The Solar System on a date',today:'Today',evTitle:'Interesting dates',nextParade:'✦ Next planet parade',dateBtn:'Date',skyNote:'Positions computed from NASA JPL orbital elements, accurate to about a day.',secFmt:'Seen from the Sun, all 8 planets fit within <b>{w}°</b>, shown as the golden wedge on the map. The narrower it is, the closer they are to a parade.',secWide:'Seen from the Sun, the planets are spread around the circle: all 8 span <b>{w}°</b>. Once they bunch into less than 150°, a golden wedge appears on the map.',evening:'Evening',morning:'Morning',glare:'Lost in the Sun’s glare',teleNote:'Uranus and Neptune need a telescope.',none:'none',paradeFmt:'<b>{date}</b>: {list} visible {side}, all within {w}°.',paradeNo:'No suitable parade before 2050.',paradeLines:'On the map, blue dashed lines show where to look from Earth, and the yellow one points to the Sun.',paradeRule:'A parade means at least 4 bright planets on one side of the Sun, clear of its glare.',sEve:'in the evening',sMorn:'before dawn',sunW:'Sun',eveL:'← evening sky',mornL:'morning sky →',texLoad:'Loading planet maps',texOf:'of',texFail:'Some planet maps failed to load',texHd:'Loading sharper maps',backShort:'Back',dossier:'Dossier',imgMiss:'The image did not load',moreNasa:'More images in the NASA library ↗',more:'More',less:'Less',
+    foot:'Wikipedia texts: CC BY-SA 4.0. Images: NASA. The scene is drawn procedurally.',foot2:'3D: Three.js · scrolling: Lenis',end:'Finish',vDeep:'Deep time',wKick:'Orbita · the Solar System',wTitle:'Where shall we start?',wFlightT:'Fly past the planets',wFlightD:'Scroll from the Sun to Neptune. Spin each planet and read Wikipedia facts and a dossier of NASA images.',wMapT:'The sky on a date',wMapD:'The whole system from above, with planets in their real places on any day from 1800 to 2050. Parades, conjunctions, oppositions.',wDeepT:'The story of the system',wDeepD:'15 billion years in a minute: planets grow from a dusty disk, life appears on Earth, the Sun swells into a red giant and fades.',wGo:'Start →',wNote:'You can switch modes at any time with the buttons at the top.',speed:'Speed per second',sp1:'day',sp7:'week',sp30:'month',sp365:'year',nextEv:'⏭ Next event',noNext:'No more events in the list after this date.',skyTitle:'The Solar System on a date',today:'Today',evTitle:'Interesting dates',eclTitle:'Eclipses',eSolar:'Solar eclipse',eLunar:'Lunar eclipse',eFmt:'{t}, greatest at {h} UTC',nextParade:'✦ Next planet parade',dateBtn:'Date',skyNote:'Positions computed from NASA JPL orbital elements, accurate to about a day.',secFmt:'Seen from the Sun, all 8 planets fit within <b>{w}°</b>, shown as the golden wedge on the map. The narrower it is, the closer they are to a parade.',secWide:'Seen from the Sun, the planets are spread around the circle: all 8 span <b>{w}°</b>. Once they bunch into less than 150°, a golden wedge appears on the map.',evening:'Evening',morning:'Morning',glare:'Lost in the Sun’s glare',teleNote:'Uranus and Neptune need a telescope.',none:'none',paradeFmt:'<b>{date}</b>: {list} visible {side}, all within {w}°.',paradeNo:'No suitable parade before 2050.',paradeLines:'On the map, blue dashed lines show where to look from Earth, and the yellow one points to the Sun.',eclLines:'On the map, the Sun, Earth and Moon line up and the dark cone is the shadow.',paradeRule:'A parade means at least 4 bright planets on one side of the Sun, clear of its glare.',sEve:'in the evening',sMorn:'before dawn',sunW:'Sun',eveL:'← evening sky',mornL:'morning sky →',texLoad:'Loading planet maps',texOf:'of',texFail:'Some planet maps failed to load',texHd:'Loading sharper maps',backShort:'Back',dossier:'Dossier',imgMiss:'The image did not load',moreNasa:'More images in the NASA library ↗',more:'More',less:'Less',
     vFlight:'Flight',vMap:'2D map',dragHint:'Drag the planet with your mouse or finger to spin it. Click it to fly in closer.',mapTitle:'Map of the Solar System',mapHint:'Drag to move the map. Scroll or pinch to zoom. Tap a planet to learn about it.',mapNote:'Planet sizes and orbits are not to scale.',layOrbits:'Orbits',layRing:'In a circle',play:'▶ Time',pause:'⏸ Pause',fit:'Show all',fly:'Fly to it',texCredit:'Planet textures: Solar System Scope, CC BY 4.0.'}
 };
 const P=[
@@ -776,24 +777,24 @@ function findParade(fromMs){let run=null;
 
 /* подборка дат (рассчитана по тем же формулам, точность около суток) */
 const EVENTS=[
- {d:'2026-04-20',k:'conj',ru:'Меркурий и Сатурн сходятся до 0,5° на утреннем небе',en:'Mercury and Saturn within 0.5° in the morning sky'},
+ {d:'2026-04-20',p:['mercury','saturn'],k:'conj',ru:'Меркурий и Сатурн сходятся до 0,5° на утреннем небе',en:'Mercury and Saturn within 0.5° in the morning sky'},
  {d:'2026-10-29',k:'helio',ru:'Вид от Солнца: все восемь планет в секторе 131°',en:'Seen from the Sun: all eight planets within 131°'},
  {d:'2026-11-16',k:'parade',ru:'Утренний парад: Меркурий, Венера, Марс и Юпитер перед рассветом',en:'Morning parade: Mercury, Venus, Mars and Jupiter before dawn'},
- {d:'2027-02-19',k:'opp',ru:'Противостояние Марса: до Земли 101 млн км',en:'Mars at opposition, 101 million km from Earth'},
- {d:'2027-11-25',k:'conj',ru:'Венера и Марс в 0,3° друг от друга вечером',en:'Venus and Mars 0.3° apart in the evening'},
+ {d:'2027-02-19',p:['mars'],k:'opp',ru:'Противостояние Марса: до Земли 101 млн км',en:'Mars at opposition, 101 million km from Earth'},
+ {d:'2027-11-25',p:['venus','mars'],k:'conj',ru:'Венера и Марс в 0,3° друг от друга вечером',en:'Venus and Mars 0.3° apart in the evening'},
  {d:'2028-06-15',k:'parade',ru:'Четыре планеты утром в секторе 30°: Меркурий, Венера, Марс, Сатурн',en:'Four planets within 30° at dawn: Mercury, Venus, Mars, Saturn'},
- {d:'2032-02-07',k:'conj',ru:'Венера и Юпитер в 0,35° на утреннем небе',en:'Venus and Jupiter 0.35° apart at dawn'},
- {d:'2032-11-13',k:'transit',ru:'Меркурий проходит по диску Солнца',en:'Mercury crosses the face of the Sun'},
- {d:'2033-06-28',k:'opp',ru:'Противостояние Марса: до Земли 64 млн км',en:'Mars at opposition, 64 million km away'},
- {d:'2033-12-01',k:'conj',ru:'Марс и Юпитер почти касаются: 0,2° вечером',en:'Mars and Jupiter almost touch: 0.2° in the evening'},
+ {d:'2032-02-07',p:['venus','jupiter'],k:'conj',ru:'Венера и Юпитер в 0,35° на утреннем небе',en:'Venus and Jupiter 0.35° apart at dawn'},
+ {d:'2032-11-13',p:['mercury'],k:'transit',ru:'Меркурий проходит по диску Солнца',en:'Mercury crosses the face of the Sun'},
+ {d:'2033-06-28',p:['mars'],k:'opp',ru:'Противостояние Марса: до Земли 64 млн км',en:'Mars at opposition, 64 million km away'},
+ {d:'2033-12-01',p:['mars','jupiter'],k:'conj',ru:'Марс и Юпитер почти касаются: 0,2° вечером',en:'Mars and Jupiter almost touch: 0.2° in the evening'},
  {d:'2034-05-31',k:'parade',ru:'Четыре планеты вечером в секторе 21°: Меркурий, Венера, Марс, Сатурн',en:'Four planets within 21° at dusk: Mercury, Venus, Mars, Saturn'},
- {d:'2035-09-16',k:'opp',ru:'Великое противостояние Марса: 57 млн км, ближе всего в 2026–2040 годах',en:'Great opposition of Mars: 57 million km, the closest in 2026–2040'},
+ {d:'2035-09-16',p:['mars'],k:'opp',ru:'Великое противостояние Марса: 57 млн км, ближе всего в 2026–2040 годах',en:'Great opposition of Mars: 57 million km, the closest in 2026–2040'},
  {d:'2036-01-12',k:'helio',ru:'Самый тесный «парад» от Солнца за 2026–2040 годы: все восемь планет в 111°',en:'Tightest line-up seen from the Sun in 2026–2040: all eight within 111°'},
  {d:'2036-04-23',k:'parade',ru:'Все пять ярких планет одновременно на вечернем небе',en:'All five bright planets in the evening sky at once'},
- {d:'2037-07-22',k:'conj',ru:'Венера и Сатурн почти сливаются: 0,09° вечером',en:'Venus and Saturn nearly merge: 0.09° in the evening'},
- {d:'2039-11-07',k:'transit',ru:'Ещё одно прохождение Меркурия по диску Солнца',en:'Another transit of Mercury across the Sun'},
+ {d:'2037-07-22',p:['venus','saturn'],k:'conj',ru:'Венера и Сатурн почти сливаются: 0,09° вечером',en:'Venus and Saturn nearly merge: 0.09° in the evening'},
+ {d:'2039-11-07',p:['mercury'],k:'transit',ru:'Ещё одно прохождение Меркурия по диску Солнца',en:'Another transit of Mercury across the Sun'},
  {d:'2040-09-08',k:'parade',ru:'Редчайшее: все пять ярких планет вечером в пределах 9°',en:'Extremely rare: all five bright planets within 9° at dusk'},
- {d:'2040-10-30',k:'great',ru:'Великое соединение Юпитера и Сатурна: 1,1°',en:'Great conjunction of Jupiter and Saturn: 1.1°'}
+ {d:'2040-10-30',p:['jupiter','saturn'],k:'great',ru:'Великое соединение Юпитера и Сатурна: 1,1°',en:'Great conjunction of Jupiter and Saturn: 1.1°'}
 ];
 const EVK={parade:{ru:'Парад',en:'Parade'},helio:{ru:'Вид от Солнца',en:'From the Sun'},conj:{ru:'Сближение',en:'Conjunction'},opp:{ru:'Противостояние',en:'Opposition'},transit:{ru:'Прохождение',en:'Transit'},great:{ru:'Великое соединение',en:'Great conjunction'}};
 const EVH={parade:{ru:'Смотрите на полосе неба ниже: планеты собрались по одну сторону от Солнца.',en:'See the sky strip below: the planets gather on one side of the Sun.'},
@@ -831,14 +832,38 @@ function renderSky(ms,force){const day=Math.floor(ms/864e5);if(!force&&day===las
   const e=skyState(ms);const eve=BRIGHT.filter(p=>e[p]>=15).map(pName),mor=BRIGHT.filter(p=>e[p]<=-15).map(pName),gl=BRIGHT.filter(p=>Math.abs(e[p])<15).map(pName);
   $('#visTxt').innerHTML=`<b>${t.evening}:</b> ${listJoin(eve)}. <b>${t.morning}:</b> ${listJoin(mor)}. <b>${t.glare}:</b> ${listJoin(gl)}. ${t.teleNote}`;
   if(force)tweenStrip(e);else{cancelAnimationFrame(stripR);stripE=e;drawStrip(e)}}
-function setSim(ms,par){window.__simJumpT=performance.now();window.__simDate=ms;window.__parade=par||null;if(mapPlaying){mapPlaying=false;$('#mapPlay').textContent=T[lang].play;window.__setPlay&&window.__setPlay(false)}
+function setSim(ms,par,ecl){window.__simJumpT=performance.now();window.__simDate=ms;window.__parade=par||null;window.__eclipse=ecl||null;if(mapPlaying){mapPlaying=false;$('#mapPlay').textContent=T[lang].play;window.__setPlay&&window.__setPlay(false)}
   const ring=$('#laySeg button[data-layout=ring]');if(ring&&ring.getAttribute('aria-pressed')==='true')$('#laySeg button[data-layout=orbits]').click();
   renderSky(ms,true)}
-function renderEvents(){const t=T[lang];$('#evs').innerHTML=EVENTS.map((ev,i)=>`<li><button type="button" data-ev="${i}"${Date.parse(ev.d+'T23:59:59Z')<Date.now()?' class="past"':''}><span class="top2"><time>${dLabel(Date.parse(ev.d+'T12:00:00Z'))}</time><span class="k">${EVK[ev.k][lang]}</span></span><span>${ev[lang]}</span></button></li>`).join('');
+
+/* ---------- затмения: алгоритм Меёса (Astronomical Algorithms, гл. 54) ---------- */
+function eclAt(k,solar){const T=k/1236.85,r=D2R,sn=x=>Math.sin(x*r),cs=x=>Math.cos(x*r);
+  const F=160.7108+390.67050284*k-.0016118*T*T-.00000227*T**3+.000000011*T**4;if(Math.abs(sn(F))>.36)return null;
+  let J=2451550.09766+29.530588861*k+.00015437*T*T-.00000015*T**3+.00000000073*T**4;
+  const M=2.5534+29.1053567*k-.0000014*T*T-.00000011*T**3,Mp=201.5643+385.81693528*k+.0107582*T*T+.00001238*T**3-.000000058*T**4,
+    O=124.7746-1.56375588*k+.0020672*T*T+.00000215*T**3,E=1-.002516*T-.0000074*T*T,F1=F-.02665*sn(O),A1=299.77+.107408*k-.009173*T*T;
+  J+=(solar?-.4075*sn(Mp)+.1721*E*sn(M):-.4065*sn(Mp)+.1727*E*sn(M))+.0161*sn(2*Mp)-.0097*sn(2*F1)+.0073*E*sn(Mp-M)-.005*E*sn(Mp+M)-.0023*sn(Mp-2*F1)+.0021*E*sn(2*M)+.0012*sn(Mp+2*F1)+.0006*E*sn(2*Mp+M)-.0004*sn(3*Mp)-.0003*E*sn(M+2*F1)+.0003*sn(A1)-.0002*E*sn(M-2*F1)-.0002*E*sn(2*Mp-M)-.0002*sn(O);
+  const P=.207*E*sn(M)+.0024*E*sn(2*M)-.0392*sn(Mp)+.0116*sn(2*Mp)-.0073*E*sn(Mp+M)+.0067*E*sn(Mp-M)+.0118*sn(2*F1),
+    Q=5.2207-.0048*E*cs(M)+.002*E*cs(2*M)-.3299*cs(Mp)-.006*E*cs(Mp+M)+.0041*E*cs(Mp-M),W=Math.abs(cs(F1)),g=(P*cs(F1)+Q*sn(F1))*(1-.0048*W),
+    u=.0059+.0046*E*cs(M)-.0182*cs(Mp)+.0004*cs(2*Mp)-.0005*cs(M+Mp),ms=(J-2440587.5)*864e5;
+  if(solar){if(Math.abs(g)>=.9972)return null;const t=u<0?'total':u>.0047?'annular':u<.00464*Math.sqrt(1-g*g)?'hybrid':'annular';return{ms,solar,t}}
+  const um=(1.0128-u-Math.abs(g))/.545;if(um<=0)return null;return{ms,solar,t:um>=1?'total':'partial'}}
+function eclipses(fromMs,toMs){const out=[],k0=Math.floor(((fromMs-Date.UTC(2000,0,6))/864e5)/29.530588861)-1,k1=Math.ceil(((toMs-Date.UTC(2000,0,6))/864e5)/29.530588861)+1;
+  for(let k=k0;k<=k1;k++)for(const solar of [true,false]){const e=eclAt(solar?k:k+.5,solar);if(e&&e.ms>=fromMs&&e.ms<=toMs)out.push(e)}return out.sort((a,b)=>a.ms-b.ms)}
+const ECL=eclipses(Date.UTC(2026,0,1),Date.UTC(2050,11,31,23));
+const ECK={total:{ru:'полное',en:'total'},annular:{ru:'кольцеобразное',en:'annular'},hybrid:{ru:'гибридное',en:'hybrid'},partial:{ru:'частное',en:'partial'}};
+const ECH={solar:{ru:'Луна проходит точно между Солнцем и Землёй, и её тень бежит по Земле узкой полосой. В остальных местах затмение частное или его не видно. Смотреть только через сертифицированный солнечный фильтр!',en:'The Moon passes right between the Sun and Earth and its shadow sweeps across Earth in a narrow track. Elsewhere it is partial or not visible. Observe only through a certified solar filter!'},
+  lunar:{ru:'Земля встаёт между Солнцем и Луной, и Луна входит в земную тень. При полном затмении она краснеет. Видно со всей ночной стороны Земли, смотреть безопасно.',en:'Earth moves between the Sun and the Moon, and the Moon slides into Earth’s shadow, turning red when the eclipse is total. Visible from the whole night side of Earth and safe to watch.'},
+  annular:{ru:'Луна чуть дальше от Земли и не закрывает Солнце целиком: остаётся огненное кольцо. Смотреть только через солнечный фильтр!',en:'The Moon is slightly farther away and cannot cover the whole Sun, leaving a ring of fire. Observe only through a solar filter!'}};
+let evTab='ev';
+const evList=()=>{const t=T[lang];if(evTab==='ecl')return ECL.map(e=>({ms:e.ms,past:e.ms<Date.now(),k:e.solar?t.eSolar:t.eLunar,txt:t.eFmt.replace('{t}',ECK[e.t][lang].replace(/^./,c=>c.toUpperCase())).replace('{h}',new Date(e.ms).toISOString().slice(11,16)),help:ECH[e.solar?(e.t==='annular'?'annular':'solar'):'lunar'][lang],ecl:{solar:e.solar,t:e.t,ms:e.ms}}));
+  return EVENTS.map(ev=>{const ms=Date.parse(ev.d+'T12:00:00Z'),r=ev.k==='parade'?paradeAt(ms):null,ids=ev.p||(r&&r.vis);return{ms,past:Date.parse(ev.d+'T23:59:59Z')<Date.now(),k:EVK[ev.k][lang],txt:ev[lang],help:EVH[ev.k][lang]+(ids?' '+t.paradeLines:''),sight:ids?{ids,ms}:null}})};
+function renderEvents(){const t=T[lang];$('#evs').innerHTML=evList().map((ev,i)=>`<li><button type="button" data-ev="${i}"${ev.past?' class="past"':''}><span class="top2"><time>${dLabel(ev.ms)}</time><span class="k">${ev.k}</span></span><span>${ev.txt}</span></button></li>`).join('');$$('#evTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===evTab));
   $('#nextParade').textContent=t.nextParade;if(!$('#paradeTxt').dataset.set)$('#paradeTxt').textContent=t.paradeRule;renderSky(window.__simDate||Date.now(),true)}
-$('#evs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const ev=EVENTS[+b.dataset.ev];
+$('#evs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const ev=evList()[+b.dataset.ev];
   $$('#evs button').forEach(x=>{x.removeAttribute('aria-current');x.querySelector('.h')?.remove()});b.setAttribute('aria-current','true');
-  const h=document.createElement('span');h.className='h';const ms=Date.parse(ev.d+'T12:00:00Z'),r=ev.k==='parade'?paradeAt(ms):null;h.textContent=EVH[ev.k][lang]+(r?' '+T[lang].paradeLines:'');b.append(h);setSim(ms,r?{ids:r.vis,ms}:null)});
+  const h=document.createElement('span');h.className='h';h.textContent=ev.help+(ev.ecl?' '+T[lang].eclLines:'');b.append(h);setSim(ev.ecl?ev.ms:Math.round(ev.ms/864e5-.5)*864e5+432e5,ev.sight,ev.ecl)});
+$('#evTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b||b.dataset.tab===evTab)return;evTab=b.dataset.tab;renderEvents()});
 $('#simDate').addEventListener('change',e=>{const v=e.target.value;if(!v)return;const ms=Date.parse(v+'T12:00:00Z');if(ms>=Date.UTC(1800,0,1)&&ms<=Date.UTC(2050,11,31))setSim(ms)});
 $('#dToday').addEventListener('click',()=>setSim(Date.now()));
 $('#nextParade').addEventListener('click',()=>{const t=T[lang],r=findParade(window.__simDate||Date.now()),out=$('#paradeTxt');out.dataset.set=1;
@@ -846,7 +871,7 @@ $('#nextParade').addEventListener('click',()=>{const t=T[lang],r=findParade(wind
   out.innerHTML=t.paradeFmt.replace('{date}',dLabel(r.ms)).replace('{side}',r.side>0?t.sEve:t.sMorn).replace('{list}',listJoin(r.vis.map(pName))).replace('{w}',Math.round(r.w))+' '+t.paradeLines;setSim(r.ms,{ids:r.vis,ms:r.ms})});
 addEventListener('sim-tick',e=>renderSky(e.detail.date));
 $('#spdSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$$('#spdSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));window.__setSpeed&&window.__setSpeed(+b.dataset.v)});
-$('#nextEv').addEventListener('click',()=>{const cur=window.__simDate||Date.now();const i=EVENTS.findIndex(ev=>Date.parse(ev.d+'T12:00:00Z')>cur+432e5);
+$('#nextEv').addEventListener('click',()=>{const cur=window.__simDate||Date.now();const i=evList().findIndex(ev=>ev.ms>cur+(evTab==='ecl'?36e5:432e5));
   if(i<0){const o=$('#paradeTxt');o.dataset.set=1;o.textContent=T[lang].noNext;return}
   const b=$(`#evs button[data-ev="${i}"]`);b.click();scrollInto($('#sky'),b)});
 addEventListener('sim-stop',()=>{mapPlaying=false;$('#mapPlay').textContent=T[lang].play});
@@ -1442,6 +1467,7 @@ loadStage('1k',1,fail=>{if(!MOBILE&&fail<JOBS.length)setTimeout(()=>loadStage('2
 
 /* точки обзора полёта */
 const up=new THREE.Vector3(0,1,0);
+const dA=new THREE.Vector3(),dB=new THREE.Vector3(),qA=new THREE.Quaternion(),qB=new THREE.Quaternion(),fwd0=new THREE.Vector3(0,0,-1);
 const portrait=()=>innerWidth/innerHeight<.9;
 function viewOf(id){
   const d=DEF[id],p=new THREE.Vector3(...d.pos),dir=new THREE.Vector3(-.38,.14,1).normalize();
@@ -1477,6 +1503,10 @@ const wedgeMat=new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opac
 let wedge=new THREE.Mesh(new THREE.BufferGeometry(),wedgeMat);wedge.rotation.x=-Math.PI/2;wedge.position.y=-.05;wedge.visible=false;scene.add(wedge);let wedgeKey='',wedgeVis=0;
 const sightMat=new THREE.LineDashedMaterial({color:0x9fe3ff,dashSize:1.6,gapSize:1.1,transparent:true,opacity:0,depthWrite:false});const sight=new THREE.LineSegments(new THREE.BufferGeometry(),sightMat);sight.visible=false;scene.add(sight);
 const sun2Mat=new THREE.LineDashedMaterial({color:0xffc861,dashSize:.6,gapSize:1.2,transparent:true,opacity:0,depthWrite:false});const sun2=new THREE.Line(new THREE.BufferGeometry(),sun2Mat);sun2.visible=false;scene.add(sun2);let sightVis=0,sightIds=[];
+const eclG=new THREE.Group();eclG.visible=false;scene.add(eclG);
+const moonM=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),new THREE.MeshBasicMaterial({color:0xc9c9ce,transparent:true}));eclG.add(moonM);
+const eLineMat=new THREE.LineDashedMaterial({color:0xffc861,dashSize:.8,gapSize:.9,transparent:true,depthWrite:false});const eLine=new THREE.Line(new THREE.BufferGeometry(),eLineMat);eclG.add(eLine);
+const coneMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,depthWrite:false,side:THREE.DoubleSide});const cone=new THREE.Mesh(new THREE.BufferGeometry(),coneMat);eclG.add(cone);let eclVis=0;
 const edgeMat=new THREE.LineBasicMaterial({color:0xffd27a,transparent:true,opacity:0,depthWrite:false});const edges=new THREE.LineSegments(new THREE.BufferGeometry(),edgeMat);edges.visible=false;scene.add(edges);
 function updWedge(){const ls=ids.slice(1).map(id=>((helioLon[id]%(2*Math.PI))+2*Math.PI)%(2*Math.PI)).sort((a,b)=>a-b);
   let gi=0,gm=-1;for(let i=0;i<ls.length;i++){const g=((ls[(i+1)%ls.length]-ls[i])+2*Math.PI)%(2*Math.PI)||2*Math.PI;if(g>gm){gm=g;gi=i}}
@@ -1599,6 +1629,15 @@ const loop=()=>{
    if(sight.visible){const E=planets.earth.g.position,pts=[];for(const id of (pr?pr.ids:sightIds)){const P=planets[id].g.position;pts.push(new THREE.Vector3(E.x,.06,E.z),new THREE.Vector3(P.x,.06,P.z))}if(pr)sightIds=pr.ids;
      sight.geometry.dispose();sight.geometry=new THREE.BufferGeometry().setFromPoints(pts);sight.computeLineDistances();sightMat.opacity=.85*k;
      sun2.geometry.dispose();sun2.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(E.x,.05,E.z),new THREE.Vector3(0,.05,0)]);sun2.computeLineDistances();sun2Mat.opacity=.35*k}}
+  {const ec=window.__eclipse,on=ec&&mapT>.5&&Math.abs(window.__simDate-ec.ms)<2*864e5&&!jFrom;eclVis+=((on?1:0)-eclVis)*Math.min(1,dt*(on?1.6:4));const k=eclVis*mapT*(1-layT);eclG.visible=k>.01;
+   if(eclG.visible&&ec){const E=planets.earth.g.position,u=new THREE.Vector3(E.x,0,E.z).normalize(),pp=new THREE.Vector3(-u.z,0,u.x),rE=DEF.earth.r*planets.earth.g.scale.x,dM=rE*4.4,rM=rE*.36,y=.08;
+     const M=new THREE.Vector3(E.x,0,E.z).addScaledVector(u,ec.solar?-dM:dM);moonM.position.copy(M);moonM.scale.setScalar(rM);
+     moonM.material.color.setHex(ec.solar?0x34343a:ec.t==='total'?0xb0503a:0x8f8f96);moonM.material.opacity=k;
+     const end=ec.solar?new THREE.Vector3(E.x,y,E.z):M.clone().addScaledVector(u,rM*1.6).setY(y);
+     eLine.geometry.dispose();eLine.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,y,0),end]);eLine.computeLineDistances();eLineMat.opacity=.55*k;
+     const A=ec.solar?M:new THREE.Vector3(E.x,0,E.z),rA=ec.solar?rM:rE,tip=ec.solar?new THREE.Vector3(E.x,0,E.z).addScaledVector(u,-rE*.35):new THREE.Vector3(E.x,0,E.z).addScaledVector(u,dM+rM*2.6);
+     const c1=A.clone().addScaledVector(pp,rA),c2=A.clone().addScaledVector(pp,-rA);[c1,c2,tip].forEach(v=>v.y=y*.5);
+     cone.geometry.dispose();cone.geometry=new THREE.BufferGeometry().setFromPoints([c1,c2,tip]);coneMat.opacity=.5*k}}
   orbitLines.forEach(l=>{l.material.opacity=.22*mapT*(1-layT);l.visible=mapT>.01});
   ringLine.material.opacity=.22*mapT*layT;ringLine.visible=mapT>.01;
   route.material.opacity=.28*(1-mapT);route.visible=mapT<.99;
@@ -1619,8 +1658,11 @@ const loop=()=>{
     const target=window.__stop||0;s+=(target-s)*(first||reduce?1:.06);
     const i=Math.min(views.length-2,Math.floor(s)),f=ease(Math.min(1,Math.max(0,s-i)));
     const a=views[i],b=views[i+1];
-    cp.lerpVectors(a.cp,b.cp,f).addScaledVector(up,Math.sin(Math.PI*f)*5);
-    tg.lerpVectors(a.tg,b.tg,f);cam.position.copy(cp);cam.lookAt(tg);look.copy(tg);
+    /* камера скользит, сохраняя направление взгляда: без «кивка» вниз между планетами */
+    cp.lerpVectors(a.cp,b.cp,f).addScaledVector(up,Math.sin(Math.PI*f)*2.5);
+    dA.subVectors(a.tg,a.cp);dB.subVectors(b.tg,b.cp);const lA=dA.length(),lB=dB.length();dA.normalize();dB.normalize();
+    qA.setFromUnitVectors(fwd0,dA);qB.setFromUnitVectors(fwd0,dB);qA.slerp(qB,f);dA.copy(fwd0).applyQuaternion(qA);
+    tg.copy(cp).addScaledVector(dA,lA+(lB-lA)*f);cam.position.copy(cp);cam.lookAt(tg);look.copy(tg);
   }
   if(!drag&&spinId&&spinV.lengthSq()>1e-8){rotUser(spinId,spinV.x,spinV.y);spinV.multiplyScalar(.93)}
   neb.position.copy(cam.position);stars.position.copy(cam.position);
