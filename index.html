@@ -318,7 +318,7 @@ footer{border-top:1px solid var(--line);padding:28px max(6vw,16px) 40px;display:
 .deep{position:fixed;inset:0;z-index:22;background:#04060c}
 .deep[hidden]{display:none}
 #dpCv{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
-.dp-side{position:absolute;top:80px;left:max(3vw,16px);width:min(380px,calc(100% - 32px));max-height:calc(100svh - 230px);overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(238,242,248,.2) transparent;overscroll-behavior:contain;background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:4px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.dp-side{position:absolute;top:80px;left:max(3vw,16px);width:min(380px,calc(100% - 32px));max-height:calc(100svh - 110px);overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(238,242,248,.2) transparent;overscroll-behavior:contain;background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:4px;padding:18px 20px;display:grid;gap:10px;align-content:start}
 .dp-when{margin:0;font:300 clamp(22px,2.2vw,28px)/1.15 Unbounded,Manrope,sans-serif;color:var(--ink)}
 .dp-age{margin:0;font-size:13px;color:var(--soft)}
 .dp-side h2{margin:6px 0 0;font:600 17px Manrope,sans-serif;color:#ffd27a}
@@ -357,7 +357,9 @@ footer{border-top:1px solid var(--line);padding:28px max(6vw,16px) 40px;display:
 .dp-ev{position:relative}
 .dp-ev.ping::after{content:'✦';position:absolute;left:-8px;top:6px;font-size:14px;line-height:1;color:#fff;text-shadow:0 0 8px #ffd27a,0 0 16px #ffd27a;animation:ping 1.4s ease-out forwards}
 @keyframes ping{0%{transform:scale(.2) rotate(0);opacity:0}25%{transform:scale(1.4) rotate(45deg);opacity:1}100%{transform:scale(.6) rotate(90deg);opacity:0}}
-.dp-hold{position:absolute;left:22px;right:22px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,210,122,.2),#ffd27a);transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .3s;pointer-events:none}
+.dp-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.dp-top .dp-when{flex:1 0 auto}
+.dp-hold{position:absolute;left:0;right:0;top:0;z-index:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,210,122,.2),#ffd27a);transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .3s;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.wd{animation:none;opacity:1;filter:none;transform:none}#dpTitle.comet::after{display:none}.dp-ev.ping::after{animation:none}}
 #dpPlay{flex:none}
 .dp-spd{flex:none;min-height:40px;min-width:54px;padding:0 10px;font-size:14px;font-variant-numeric:tabular-nums}
@@ -368,7 +370,7 @@ footer{border-top:1px solid var(--line);padding:28px max(6vw,16px) 40px;display:
 @media (max-width:700px){.dp-next .wl{display:none}.dp-row{gap:8px}}
 html.deeping{overflow:hidden}
 .deeping .texchip,.deeping .dots{display:none}
-@media (max-width:700px){.dp-side{top:auto;left:10px;right:10px;width:auto;bottom:calc(118px + env(safe-area-inset-bottom));height:34svh;max-height:34svh;padding:14px;gap:8px}.dp-when{font-size:22px}.dp-bar{width:calc(100% - 20px);bottom:max(10px,env(safe-area-inset-bottom));padding:8px 10px;gap:6px}.dp-side h2{font-size:15.5px}.dp-txt{font-size:14px}}
+@media (max-width:700px){.dp-side{top:auto;left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:40svh;max-height:40svh;padding:14px;gap:8px}.dp-when{font-size:22px}.dp-bar{width:calc(100% - 20px);bottom:max(10px,env(safe-area-inset-bottom));padding:8px 10px;gap:6px}.dp-side h2{font-size:15.5px}.dp-txt{font-size:14px}}
 @media (pointer:coarse){.dp-side,.dp-bar{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media (max-width:420px){.lang.vw button{padding:0 8px;font-size:12.5px}.lang button{min-width:40px}}
 .lang.vw button{white-space:nowrap}
@@ -384,7 +386,8 @@ html.deeping{overflow:hidden}
 <section class="deep" id="deep" hidden aria-labelledby="dpTitle">
   <canvas id="dpCv" aria-hidden="true"></canvas>
   <aside class="dp-side" id="dpSide" data-lenis-prevent>
-    <p class="dp-when" id="dpWhen"></p>
+    <i class="dp-hold" id="dpHold"></i>
+    <div class="dp-top"><p class="dp-when" id="dpWhen"></p><button class="act dp-next" type="button" id="dpNext"></button></div>
     <p class="dp-age" id="dpAge"></p>
     <h2 id="dpTitle" aria-live="polite"></h2>
     <p class="dp-txt" id="dpTxt"></p>
@@ -393,10 +396,7 @@ html.deeping{overflow:hidden}
     <p class="dp-pick" id="dpPick"></p>
     <div class="dp-planet" id="dpPlanet" hidden><h3 id="dpPname"></h3><ol id="dpHist"></ol></div>
   </aside>
-  <div class="dp-bar" id="dpBar"><i class="dp-hold" id="dpHold"></i>
-    <div class="dp-ch" id="dpCh"></div>
-    <div class="dp-row"><button class="round" type="button" id="dpPlay">▶</button><button class="act ghost dp-spd" type="button" id="dpSpd">×1</button><input type="range" id="dpRange" min="0" max="1000" step="1" value="0"><button class="act dp-next" type="button" id="dpNext"></button></div>
-  </div>
+  <div hidden><div id="dpCh"></div><button type="button" id="dpPlay"></button><button type="button" id="dpSpd"></button><input type="range" id="dpRange" min="0" max="1000" step="1" value="0"></div>
 </section>
 <div class="map" id="map" hidden>
   <aside class="sky" id="sky" data-lenis-prevent aria-labelledby="skyTitle">
@@ -574,17 +574,23 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis=null;
 const initLenis=()=>{if(lenis||reduce||!window.Lenis)return;lenis=new Lenis({lerp:.07});if(xpId||uiView!=='flight'||!$('#gal').hidden||root.classList.contains('welcoming'))lenis.stop();const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)};
 addEventListener('DOMContentLoaded',initLenis);addEventListener('load',initLenis);
-const anchorOf=el=>{const r=el.getBoundingClientRect(),top=r.top+scrollY;return el.id==='finale'?top:el.id==='sun'?0:Math.max(0,top+(r.height-innerHeight)/2)};
+const holdOf=el=>{const r=el.getBoundingClientRect(),top=r.top+scrollY,vh=innerHeight;if(el.id==='sun')return[0,0];if(el.id==='finale')return[top,top];
+  const c=Math.max(0,top+(r.height-vh)/2),card=el.querySelector('.card');if(!card)return[c,c];const cr=card.getBoundingClientRect(),ct=cr.top+scrollY;
+  if(cr.height<=vh*.82)return[c,c];const a=Math.max(0,ct-vh*.1),b=Math.max(a,ct+cr.height-vh*.9);return[a,b]};
+const anchorOf=el=>holdOf(el)[0];
 function bindAnchors(){$$('a[href^="#"]').forEach(a=>{if(a.dataset.b)return;a.dataset.b=1;a.addEventListener('click',e=>{const el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();const y=anchorOf(el);try{if(location.protocol!=='about:')history.replaceState(null,'',a.getAttribute('href'))}catch(_){}if(lenis)lenis.scrollTo(y,{duration:2.2});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})})})}
 let anchors=[];
-window.__layout=()=>{const secs=[...P.map(p=>$('#'+p.id)),$('#finale')];if(secs.some(s=>!s))return;anchors=secs.map(anchorOf);anchors[anchors.length-1]=Math.min(anchors[anchors.length-1],document.documentElement.scrollHeight-innerHeight)};
+window.__layout=()=>{const secs=[...P.map(p=>$('#'+p.id)),$('#finale')];if(secs.some(s=>!s))return;anchors=secs.map(holdOf);const mx=document.documentElement.scrollHeight-innerHeight,L=anchors.length-1;
+  anchors[L]=[Math.min(anchors[L][0],mx),Math.min(anchors[L][1],mx)];
+  for(let i=1;i<=L;i++){const gap=innerHeight*.35;if(anchors[i][0]-anchors[i-1][1]<gap){const mid=(anchors[i-1][1]+anchors[i][0])/2;anchors[i-1][1]=Math.max(anchors[i-1][0],Math.min(anchors[i-1][1],mid-gap/2));anchors[i][0]=Math.min(anchors[i][1],Math.max(anchors[i][0],mid+gap/2))}}};
+{let lt=0;const ro=new ResizeObserver(()=>{clearTimeout(lt);lt=setTimeout(()=>window.__layout(),60)});ro.observe(document.querySelector('main')||document.body)}
 addEventListener('resize',()=>window.__layout());
 window.__stop=0;
 let lastCur=-1;
 const dotsTick=()=>{
   if(!xpId&&uiView==='flight'){
     const y=scrollY;let s=0;
-    for(let i=0;i<anchors.length-1;i++){if(y>=anchors[i])s=i+Math.min(1,(y-anchors[i])/Math.max(1,anchors[i+1]-anchors[i]))}
+    for(let i=0;i<anchors.length;i++){const[a,b]=anchors[i];if(y>=a)s=i;if(y>b&&i<anchors.length-1){const n=anchors[i+1][0];s=i+Math.min(1,(y-b)/Math.max(1,n-b))}}
     window.__stop=s;
     const max=document.documentElement.scrollHeight-innerHeight;$('#bar').style.transform=`scaleX(${max>0?y/max:0})`;
     const cur=Math.round(s);if(cur!==lastCur){lastCur=cur;$$('#dots a').forEach((a,i)=>a.classList.toggle('on',i===cur))}
@@ -1013,8 +1019,8 @@ const SPD=[.5,1,2,4];let spd=1;
 let lastAge=null,lastEv='',u=a2u(.0002),play=false,on=false,started=false,sel=null,tReal=0,last=0,aMaxD=40,epI=-1,W=0,H=0,dpr=1,cx=0,cy=0,R=100,drag=false,lastTxt='',lastHist=-1;
 const rng=$('#dpRange');
 function layout(){dpr=Math.min(devicePixelRatio||1,MOB?1.5:2);W=innerWidth;H=innerHeight;cv.width=W*dpr|0;cv.height=H*dpr|0;
-  const side=$('#dpSide').getBoundingClientRect(),bar=$('#dpBar').getBoundingClientRect();let x0,x1,y0,y1;
-  if(W<=700){x0=0;x1=W;y0=58;y1=Math.min(side.top,bar.top)-4}else{x0=side.right+8;x1=W;y0=64;y1=bar.top-6}
+  const side=$('#dpSide').getBoundingClientRect();let x0,x1,y0,y1;
+  if(W<=700){x0=0;x1=W;y0=58;y1=side.top-4}else{x0=side.right+8;x1=W;y0=64;y1=H-16}
   cx=(x0+x1)/2;cy=(y0+y1)/2;R=Math.max(60,Math.min(x1-x0,y1-y0)/2-6)}
 const rpx=a=>R*Math.sqrt(Math.max(0,a)/aMaxD);
 const TAU=Math.PI*2;let moonPh=0;
@@ -1171,18 +1177,18 @@ function chips(){
   $('#dpPick').textContent=S[lang].pick;rng.setAttribute('aria-label',S[lang].lbl);$('#dpNext').innerHTML='⏭<span class="wl"> '+S[lang].next+'</span>';$('#dpNext').setAttribute('aria-label',S[lang].nextA);$('#dpSpd').textContent='×'+dec(SPD[spd],1);$('#dpSpd').setAttribute('aria-label',lang==='ru'?'Скорость времени':'Time speed');lastEv='';
   epI=-1;lastTxt='';hist();setPlay(play)}
 function pickP(id){sel=sel===id?null:id;$$('#dpChips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===sel));hist();lastEv='';
-  if(sel){const f=msOf()[0];foc={id:sel,until:Infinity};if(f){jump(f.a);if(!reduce)setPlay(true)}}else{foc=null;holdUntil=0}}
+  if(sel){const f=msOf()[0];foc={id:sel,until:Infinity};if(f){jump(f.a);if(!reduce)setPlay(true)}}else{foc=null;holdUntil=0;if(!reduce&&u<1)setPlay(true)}}
 $('#dpCh').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)jump(+b.dataset.a)});
 $('#dpChips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)pickP(b.dataset.p)});
 $('#dpHist').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const was=play;jump(+b.dataset.a);lastEv='';if(was)setPlay(true)});
 $('#dpSpd').addEventListener('click',()=>{spd=(spd+1)%SPD.length;$('#dpSpd').textContent='×'+dec(SPD[spd],1)});
-$('#dpNext').addEventListener('click',()=>{const age=u2a(u),n=msOf().find(x=>x.a>age+1e-5);const was=play;jump(n?n.a:15);if(was&&n)setPlay(true)});
+$('#dpNext').addEventListener('click',()=>{const age=u2a(u),n=msOf().find(x=>x.a>age+1e-5)||msOf()[0];jump(n?n.a:.0002);lastEv='';if(!reduce)setPlay(true)});
 $('#dpPlay').addEventListener('click',()=>{if(!play&&u>=1)u=a2u(.0002);if(!play&&sel&&nextStop(u2a(u))>=15){const f=msOf()[0];if(f){jump(f.a);lastEv=''}}setPlay(!play)});
 rng.addEventListener('input',()=>{drag=true;setPlay(false);holdUntil=0;foc=null;u=rng.value/1000});
 rng.addEventListener('change',()=>{drag=false});
 cv.addEventListener('click',e=>{let best=null,bd=22;for(const id in PP){const[x,y,pr]=PP[id];const d=Math.hypot(e.clientX-x,e.clientY-y)-pr;if(d<bd){bd=d;best=id}}if(best)pickP(best)});
 addEventListener('resize',()=>{if(on)layout()});
-return{open(){on=true;layout();chips();if(!started){started=true;if(!reduce)setPlay(true)}last=0;requestAnimationFrame(frame)},
+return{open(){on=true;layout();chips();started=true;if(!reduce&&u<1)setPlay(true);last=0;requestAnimationFrame(frame)},
   close(){on=false;setPlay(false)},lang(){chips()},jump,cam:()=>camNow}
 })();
 window.__DP=DP;
